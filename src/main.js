@@ -25,7 +25,7 @@ function startWorker() {
     // The worker is gone, for example out of memory. Report this file and go on with the next one.
     worker.terminate();
     worker = null;
-    if (current) finish({ id: current.id, error: "This file is too big for this browser." });
+    if (current) finish({ id: current.id, error: "The browser could not handle this file. It may be too big. Reload the page and try again." });
   };
 }
 

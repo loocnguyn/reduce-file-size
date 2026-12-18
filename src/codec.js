@@ -1,3 +1,4 @@
+import "./upng-setup.js";
 import UPNG from "upng-js";
 import { fitInside } from "./core/steps.js";
 
