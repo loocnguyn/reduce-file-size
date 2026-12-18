@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Make PDF, Word, PowerPoint, Excel and image files smaller in your browser. Files never leave your device." />
+    <title>Reduce File Size</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="24" height="24" />
+          <span>Reduce File Size</span>
+        </a>
+        <nav class="nav">
+          <a href="#how">How it works</a>
+          <a href="https://doc-to-md-three.vercel.app" rel="noopener">Doc to Markdown</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <h1>Make your files smaller</h1>
+        <p class="lede">
+          For uploads that say "file too large". Works on PDF, Word, PowerPoint, Excel and images.
+          Everything runs in your browser, so your files are never uploaded.
+        </p>
+      </section>
+
+      <fieldset class="opts modes">
+        <legend>How small?</legend>
+        <label>
+          <input type="radio" name="mode" value="light" />
+          <span><strong>Light</strong><small>Pictures stay sharp, good for printing</small></span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="balanced" checked />
+          <span><strong>Balanced</strong><small>Looks the same on a screen</small></span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="smallest" />
+          <span><strong>Smallest</strong><small>Pictures get softer</small></span>
+        </label>
+        <div class="target-row">
+          <input type="radio" name="mode" value="target" id="mode-target" />
+          <span>
+            <label for="mode-target"><strong>Fit under</strong></label>
+            <input type="number" id="target" min="0.1" step="0.1" value="5" inputmode="decimal" aria-label="Size in MB" /> MB
+            <small>Keeps the best quality that fits</small>
+          </span>
+        </div>
+      </fieldset>
+
+      <label class="drop" id="drop">
+        <input id="file-input" class="sr-only" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.jpg,.jpeg,.png,.webp" />
+        <svg class="drop-icon" viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
+          <path d="M12 3v7m0 0L9 7m3 3 3-3M12 21v-7m0 0-3 3m3-3 3 3M4 12h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="drop-title">Drop files here or <span class="link">browse</span></span>
+        <span class="drop-sub">PDF, DOCX, PPTX, XLSX, JPG, PNG, WebP. As many as you like.</span>
+      </label>
+
+      <section class="results" id="results" hidden>
+        <div class="results-head">
+          <h2>Results</h2>
+          <div class="toolbar">
+            <button type="button" id="download-all" class="btn" disabled>Download all</button>
+            <button type="button" id="clear" class="btn secondary">Clear</button>
+          </div>
+        </div>
+        <table class="files">
+          <thead>
+            <tr>
+              <th scope="col">File</th>
+              <th scope="col">Before</th>
+              <th scope="col">After</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+        <p class="total" id="total" aria-live="polite"></p>
+      </section>
+
+      <section class="how" id="how">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Pictures take up most of the space in a big file, so only the pictures are made smaller. Text stays text.</li>
+          <li>With "Fit under", the app tries several settings and keeps the gentlest one that fits.</li>
+          <li>You get a new file with the same type. If it would not be smaller, you get the original back.</li>
+        </ol>
+      </section>
+
+      <section class="formats">
+        <h2>Good to know</h2>
+        <dl>
+          <dt>PDF</dt>
+          <dd>Signed or password protected PDFs are refused, because a change would break them. A PDF that is only text will barely shrink.</dd>
+          <dt>Office files</dt>
+          <dd>Pictures become smaller. Slides, text, tables and formulas are not touched. Videos stay as they are.</dd>
+          <dt>Images</dt>
+          <dd>Hidden photo data such as the GPS location is removed when an image is made smaller.</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Your files never leave your browser.</p>
+        <p>Built with pdf-lib, JSZip and UPNG.js.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "reduce-file-size",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Make PDF, Word, PowerPoint, Excel and image files smaller, right in your browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --port 5174",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "upng-js": "^2.1.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}
