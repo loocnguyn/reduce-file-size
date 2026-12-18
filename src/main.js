@@ -61,7 +61,9 @@ function add(files) {
     items.push(item);
     draw(item);
   }
-  $("results").hidden = items.length === 0;
+  const hasFiles = items.length > 0;
+  $("results").hidden = !hasFiles;
+  document.body.classList.toggle("has-files", hasFiles);
   summary();
   next();
 }
@@ -75,7 +77,12 @@ function draw({ file, row, state, changed, fits, error, blob, id }) {
   action.replaceChildren();
   action.className = "col-actions";
   if (state === "waiting") after.textContent = "Waiting";
-  if (state === "working") after.textContent = "Working...";
+  if (state === "working") {
+    const bar = document.createElement("span");
+    bar.className = "working-bar";
+    bar.setAttribute("aria-hidden", "true");
+    after.replaceChildren("Working...", bar);
+  }
   if (state === "error") {
     after.textContent = error;
     after.className = "err";
@@ -90,6 +97,15 @@ function draw({ file, row, state, changed, fits, error, blob, id }) {
   } else {
     after.textContent = fits && options()?.target ? "Already fits" : "Already small, nothing changed";
   }
+  const bar = document.createElement("span");
+  bar.className = "size-bar";
+  bar.setAttribute("aria-hidden", "true");
+  const fill = document.createElement("span");
+  fill.className = "size-bar-fill";
+  const ratio = file.size > 0 ? Math.min(100, Math.max(0, (blob.size / file.size) * 100)) : 100;
+  fill.style.width = `${ratio.toFixed(2)}%`;
+  bar.append(fill);
+  after.append(bar);
   if (!fits) {
     const note = document.createElement("div");
     note.className = "warn";
@@ -189,4 +205,5 @@ $("clear").onclick = () => {
   items = [];
   list.replaceChildren();
   $("results").hidden = true;
+  document.body.classList.remove("has-files");
 };
