@@ -2,6 +2,7 @@
   "name": "reduce-file-size",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "description": "Make PDF, Word, PowerPoint, Excel and image files smaller, right in your browser.",
   "type": "module",
   "scripts": {

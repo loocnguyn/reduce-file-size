@@ -39,3 +39,7 @@ npm run build
 ```
 
 Built with [pdf-lib](https://github.com/Hopding/pdf-lib), [JSZip](https://github.com/Stuk/jszip) and [UPNG.js](https://github.com/photopea/UPNG.js).
+
+## License
+
+[MIT](LICENSE). The Geist fonts keep [their own license](public/fonts/LICENSE.txt).
